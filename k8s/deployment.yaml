@@ -1,0 +1,21 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cms-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: cms-app
+  template:
+    metadata:
+      labels:
+        app: cms-app
+    spec:
+      containers:
+        - name: cms-app
+          image: cms-app:v1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 80
